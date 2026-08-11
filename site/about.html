@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f1eb">
+  <title>方丈記 — about</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+.colophon {
+  width: min(var(--measure), calc(100% - 2 * var(--pad)));
+  margin: 0 auto;
+  padding-top: clamp(4rem, 14vh, 9rem);
+}
+
+.colophon h1,
+.colophon p {
+  margin: 0 0 clamp(2.5rem, 7vh, 4rem);
+  font: inherit;
+  font-weight: 400;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  opacity: 0.6;
+}
+
+.colophon h1 {
+  font-size: clamp(1.05rem, 1.7vw, 1.3rem);
+  letter-spacing: 0.08em;
+  opacity: 1;
+}
+
+.colophon .translation {
+  letter-spacing: 0.03em;
+}
+  </style>
+</head>
+<body>
+  <div class="colophon">
+    <h1>方丈記</h1>
+    <p>鴨長明</p>
+    <p class="translation">JavaScript translation by Zeroichi Arakawa, 2026</p>
+  </div>
+
+  <div class="after" aria-hidden="true"></div>
+</body>
+</html>

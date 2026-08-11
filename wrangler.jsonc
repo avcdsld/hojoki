@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "hojoki",
+  "compatibility_date": "2026-08-11",
+  "assets": {
+    "directory": "./site"
+  },
+  "routes": [
+    {
+      "pattern": "hojoki.poesy.run",
+      "custom_domain": true
+    }
+  ]
+}
