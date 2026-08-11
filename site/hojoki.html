@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f1eb">
+  <title>方丈記</title>
+  <style>
+:root {
+  --paper: #f3f1eb;
+  --ink: #171714;
+  --measure: 46rem;
+  --pad: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, "Cascadia Mono", Menlo, Monaco,
+    Consolas, "Liberation Mono", "Noto Sans Mono CJK JP", "BIZ UDGothic",
+    "Yu Gothic", "Hiragino Kaku Gothic ProN", monospace;
+  font-variant-ligatures: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
+}
+
+.masthead {
+  width: min(var(--measure), calc(100% - 2 * var(--pad)));
+  margin: 0 auto;
+  padding-top: clamp(4rem, 14vh, 9rem);
+  padding-bottom: clamp(6rem, 18vh, 12rem);
+}
+
+.masthead h1,
+.masthead p {
+  margin: 0;
+  font: inherit;
+  font-weight: 400;
+}
+
+.masthead h1 {
+  font-size: clamp(1.05rem, 1.7vw, 1.3rem);
+  letter-spacing: 0.08em;
+}
+
+.masthead p {
+  margin-top: 0.8rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  opacity: 0.6;
+}
+
+.poem {
+  width: min(var(--measure), calc(100% - 2 * var(--pad)));
+  margin: 0 auto;
+}
+
+.stanza {
+  margin: 0 0 clamp(5rem, 11vh, 8rem);
+}
+
+.stanza.is-solitary {
+  margin-top: clamp(8rem, 18vh, 13rem);
+  margin-bottom: clamp(9rem, 22vh, 15rem);
+}
+
+.stanza.is-solitary:last-child {
+  margin-top: clamp(12rem, 28vh, 20rem);
+  margin-bottom: 0;
+}
+
+.stanza pre {
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.stanza code {
+  display: block;
+  min-width: max-content;
+  font: inherit;
+  font-size: clamp(0.78rem, 1.15vw, 0.92rem);
+  line-height: 1.86;
+  letter-spacing: -0.012em;
+  white-space: pre;
+  tab-size: 2;
+}
+
+.stanza:first-child {
+  margin-top: 0;
+}
+
+.after {
+  height: 100svh;
+  min-height: 36rem;
+}
+
+@media (max-width: 640px) {
+  .masthead {
+    padding-top: 3.5rem;
+    padding-bottom: 6.5rem;
+  }
+
+  .stanza {
+    margin-bottom: 4.75rem;
+  }
+
+  .stanza.is-solitary {
+    margin-top: 7rem;
+    margin-bottom: 8rem;
+  }
+
+  .stanza.is-solitary:last-child {
+    margin-top: 10rem;
+  }
+
+  .stanza code {
+    font-size: 0.84rem;
+    line-height: 1.8;
+  }
+
+  .after {
+    height: 92svh;
+    min-height: 28rem;
+  }
+}
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <h1>方丈記</h1>
+    <p>鴨長明</p>
+  </header>
+
+  <main>
+    <article id="poem" class="poem" aria-label="方丈記"></article>
+    <div class="after" aria-hidden="true"></div>
+  </main>
+
+<script id="source" type="text/plain">function* river() {
+  while (true)
+    yield Symbol()
+}
+
+const stream = river()
+
+stream.next().value === stream.next().value
+
+
+const eddy = new Set()
+
+{
+  const foam = Symbol()
+
+  eddy.add(foam)
+  Promise.resolve().then(() => eddy.delete(foam))
+}
+
+eddy.size === 1
+await Promise.resolve()
+eddy.size === 0
+
+
+function house() {
+  return {
+    roof: true,
+    gate: true,
+    pillars: true
+  }
+}
+
+let capital = new Set(
+  Array.from({ length: 3 }, house)
+)
+
+for (const home of [...capital].slice(0, 2))
+  capital.delete(home)
+
+capital.size === 1
+
+for (const home of capital) {
+  delete home.roof
+  delete home.gate
+}
+
+[...capital].every(
+  home =>
+    home.roof === undefined &&
+    home.gate === undefined &&
+    home.pillars === true
+)
+
+
+const oldCapital = capital
+
+capital = new Set()
+
+capital === oldCapital
+
+oldCapital.clear()
+capital = oldCapital
+
+capital.size === 0
+
+
+const grain = 0
+let treasure = 1
+
+while (!grain && treasure)
+  treasure--
+
+treasure === 0
+
+
+42_300
+
+
+const ground = {}
+const shelter = Object.create(ground)
+
+ground.isPrototypeOf(shelter)
+
+Object.setPrototypeOf(shelter, null)
+
+ground.isPrototypeOf(shelter)
+
+
+let home = 1
+
+home /= 10
+home /= 101
+
+home < 1 / 1000
+
+
+const 尺 = 1
+const 丈 = 10 * 尺
+
+const hut = {
+  width: 丈,
+  depth: 丈,
+  height: 7 * 尺,
+  foundation: null
+}
+
+hut.width === hut.depth
+hut.height < hut.width
+hut.foundation === null
+
+
+function hands() {}
+function feet() {}
+
+const servant = hands
+const vehicle = feet
+
+servant === hands
+vehicle === feet
+
+
+const mind = {}
+const threeWorlds = mind
+
+threeWorlds === mind
+
+
+class Fish {
+  #mind
+
+  static knows(being) {
+    return #mind in being
+  }
+}
+
+class Bird {
+  #mind
+
+  static knows(being) {
+    return #mind in being
+  }
+}
+
+Fish.knows(new Fish())
+Bird.knows(new Bird())
+
+Fish.knows(new Bird())
+Bird.knows(new Fish())
+
+
+const quiet = Object.freeze({})
+
+Object.isFrozen(quiet)
+
+const me = {
+  world: threeWorlds,
+  hut,
+  quiet
+}
+
+me.world = null
+
+const attachments = new Set(
+  Object.values(me).filter(value => value !== null)
+)
+
+me.world === null
+attachments.size === 0
+
+
+await Promise.withResolvers().promise
+</script>
+<script type="module">
+const poem = document.querySelector('#poem')
+
+const source = document.querySelector('#source').textContent
+const stanzas = source.split(/\n{3,}/)
+
+for (const stanza of stanzas) {
+  const section = document.createElement('section')
+  section.className = 'stanza'
+
+  if (!stanza.trimEnd().includes('\n'))
+    section.classList.add('is-solitary')
+
+  const pre = document.createElement('pre')
+  const code = document.createElement('code')
+
+  code.textContent = stanza
+  pre.append(code)
+  section.append(pre)
+  poem.append(section)
+}
+
+const url = URL.createObjectURL(
+  new Blob([source], { type: 'text/javascript' })
+)
+
+import(url)
+</script>
+</body>
+</html>
