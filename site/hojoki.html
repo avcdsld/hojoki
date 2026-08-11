@@ -97,6 +97,35 @@ body {
   display: none;
 }
 
+@supports (animation-timeline: scroll()) {
+  .stanza pre {
+    --fade: clamp(1.5rem, 6vw, 3rem);
+    animation: stanza-edge-fade linear both;
+    animation-timeline: scroll(self inline);
+  }
+}
+
+@keyframes stanza-edge-fade {
+  0%,
+  85% {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      #000 calc(100% - var(--fade)),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      #000 calc(100% - var(--fade)),
+      transparent 100%
+    );
+  }
+
+  100% {
+    -webkit-mask-image: linear-gradient(to right, #000 100%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 100%, transparent 100%);
+  }
+}
+
 .stanza code {
   display: block;
   min-width: max-content;
